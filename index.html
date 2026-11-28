@@ -232,7 +232,7 @@
 
         <div class="highlight-box">
             <h3>🔒 TL;DR - Quick Summary</h3>
-            <p>Michi is a privacy-first app designed to keep your focus on your goals. Your plans, goals, tasks, sessions, and reflection notes are stored privately on your physical device. We only transmit data to third-party services when you explicitly create an AI plan, format notes, manage a Pro subscription, or when anonymous diagnostic crash logs are collected to maintain app stability.</p>
+            <p>Michi is a privacy-first app designed to keep your focus on your goals. Your plans, goals, tasks, sessions, and reflection notes are stored privately on your physical device. We only transmit data to third-party services when you explicitly create an AI plan, format notes, manage a Pro subscription, submit in-app feedback or an AI content report, or when anonymous diagnostic crash logs are collected to maintain app stability.</p>
         </div>
 
         <h2>1. On-Device Data Storage</h2>
@@ -240,6 +240,7 @@
         <p>Your personal data stays privately on your device. External transmission occurs only in the following transparent scenarios:</p>
         <ul>
             <li>You explicitly use "Generate with AI" or "Format Notes" (routed to vetted AI providers under strict Zero Data Retention).</li>
+            <li>You explicitly submit in-app feedback ("Send feedback") or flag AI-generated output ("Report").</li>
             <li>You purchase or restore a Michi Pro subscription (processed anonymously through RevenueCat and your platform's app store: Apple App Store or Google Play).</li>
             <li>An unexpected error occurs (anonymized crash traces collected by Sentry to fix bugs).</li>
         </ul>
@@ -261,10 +262,10 @@
             </ul>
         </div>
 
-        <h2>3. Third-Party Infrastructure & Diagnostics</h2>
+        <h2>3. Third-Party Infrastructure, Feedback & Diagnostics</h2>
         <p>To deliver a fast, reliable, and secure experience, we work with industry-standard infrastructure providers:</p>
         <ul>
-            <li><strong>Supabase:</strong> Serves as our stateless backend gateway to route AI requests and verify anonymous rate-limit quotas. No personal plan data, prompts, or reflection note text are stored in cloud databases.</li>
+            <li><strong>Supabase:</strong> Serves as our backend gateway to route AI requests, verify anonymous rate-limit quotas, and store voluntary user submissions you explicitly send via <strong>Send feedback</strong> (category, message, app/OS/device model, and optional follow-up email) or <strong>Report AI Content</strong> (flagged plan outline, AI model identifier, reason, and optional details). General personal plans, prompts, and reflection notes are never stored in cloud databases unless you explicitly submit them in a report or feedback message.</li>
             <li><strong>RevenueCat:</strong> Validates app store receipts for Michi Pro subscriptions. We do not receive or store your credit card or financial details.</li>
             <li><strong>Sentry:</strong> Collects anonymous crash logs, device OS versions, and stack traces to fix unexpected errors. Stack traces do not contain your personal notes.</li>
         </ul>
@@ -281,7 +282,7 @@
         <h2>5. Data Retention & Deletion</h2>
         <p><strong>Local Data:</strong> All your plan data remains on your physical device until you delete the app or use the "Reset all data" feature in Settings.</p>
         <p><strong>Database Export:</strong> You can export and import a complete, human-readable JSON backup of your database anytime from Settings.</p>
-        <p><strong>AI & Diagnostic Logs:</strong> Server-side operational telemetry (model, token counts, latency, and error status—with zero raw prompt or note text stored in cloud databases) and rolling weekly/daily rate-limit counters are retained for up to 30 days and automatically purged. Anonymous one-time starter quota counters (keyed by an app/device-scoped anonymous identifier) are retained beyond 30 days solely to enforce free starter limits. Optional on-device debug logs keep only the 50 most recent entries with prompts truncated to 100 characters until you wipe app data.</p>
+        <p><strong>AI & Diagnostic Logs:</strong> Server-side operational telemetry (model, token counts, latency, and error status—with zero raw prompt or note text stored in cloud databases) and rolling weekly/daily rate-limit counters are retained for up to 30 days and automatically purged. Anonymous one-time starter quota counters (keyed by an app/device-scoped anonymous identifier) are retained beyond 30 days solely to enforce free starter limits. Voluntary in-app feedback submissions (including any optional follow-up email) are automatically purged after 180 days, and resolved AI content reports are purged after 90 days. Optional on-device debug logs keep only the 50 most recent entries with prompts truncated to 100 characters until you wipe app data.</p>
 
         <h2>6. Children's Privacy</h2>
         <p>Michi is not intended for children under 13. We do not knowingly collect personal information from children under 13.</p>
@@ -293,7 +294,7 @@
         <div class="contact">
             <p>If you have any questions about this Privacy Policy or want to exercise your data rights, contact us:</p>
             <p><strong>Email:</strong> <a href="mailto:michilab.app@gmail.com">michilab.app@gmail.com</a></p>
-            <p><strong>In-App:</strong> Settings → Support & Feedback → Send Feedback</p>
+            <p><strong>In-App:</strong> Settings → Support → Send feedback</p>
         </div>
 
         <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
