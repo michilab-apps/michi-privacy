@@ -267,7 +267,7 @@
         <ul>
             <li><strong>Supabase:</strong> Serves as our backend gateway to route AI requests, verify anonymous rate-limit quotas, and store voluntary user submissions you explicitly send via <strong>Send feedback</strong> (category, message, optional follow-up email, and—when enabled—app/OS/device model plus your anonymous Support ID and app-scoped device identifier for troubleshooting) or <strong>Report AI Content</strong> (flagged plan outline, AI model identifier, reason, and optional details). General personal plans, prompts, and reflection notes are never stored in cloud databases unless you explicitly submit them in a report or feedback message.</li>
             <li><strong>RevenueCat:</strong> Validates app store receipts for Michi Pro subscriptions. We do not receive or store your credit card or financial details.</li>
-            <li><strong>Sentry:</strong> Collects anonymous crash logs, device OS versions, and stack traces to fix unexpected errors. Stack traces do not contain your personal notes.</li>
+            <li><strong>Sentry:</strong> Collects crash logs, device OS versions, stack traces, and your anonymous Support ID (when assigned) to troubleshoot unexpected errors. Stack traces do not contain your personal notes or PII.</li>
         </ul>
 
         <h2>4. No Advertising & No Data Sales</h2>
